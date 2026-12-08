@@ -14,7 +14,8 @@
 </head>
 <body>
     <div class="app">
-        <div class="header">
+        <div class="header">	
+			<button type="button" class="reset-btn" onclick="resetData()" aria-label="데이터 초기화" title="데이터 초기화"></button>			
             <div class="logo">EZ Budget</div>
             <button class="hamburger" id="hamburgerBtn" onclick="toggleSettings()">
                 <span></span><span></span><span></span>
@@ -124,6 +125,13 @@
                 renderCalendar();
             });
         });
+		
+		/* 데이터 초기화 */
+		function resetData() {
+			if (!confirm('데이터를 초기화할까요?')) return;
+			['ezb_expenses', 'ezb_budget', 'ezb_start', 'ezb_end'].forEach(key => localStorage.removeItem(key));			
+			location.reload();
+		}		
 
         function fmt(n) { return '₩' + n.toLocaleString('ko-KR'); }
 
