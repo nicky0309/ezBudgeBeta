@@ -631,6 +631,19 @@ body {
     font-weight: 500;
 }
 
+.day-sum {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin: 12px 0 8px;
+	padding: 10px 0;
+	border-bottom: 1px solid #e5e7eb;
+	font-size: 14px;
+}
+.day-sum strong {
+	font-size: 18px;
+}
+
 /* ── Mobile ── */
 @media (max-width: 768px) {
     .app {
@@ -796,7 +809,7 @@ body {
 
     .day-detail-item .amount {
         font-size: 0.82rem;
-    }
+    }	
 }
 
 @media (max-width: 380px) {

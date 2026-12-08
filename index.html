@@ -87,6 +87,7 @@
                 <label>금액 (원)</label>
                 <input type="number" id="expenseAmount" placeholder="0">
             </div>
+			<div class="day-sum" id="daySum"></div>
             <div class="day-detail" id="dayDetail"></div>
             <div class="modal-actions">
                 <button class="btn btn-ghost" onclick="closeModal()">닫기</button>
@@ -237,22 +238,27 @@
             renderCalendar();
         }
 
-        function renderDayDetail(dateStr) {
-            const list = getExpensesForDate(dateStr);
-            const el = document.getElementById('dayDetail');
-            if (!list.length) {
-                el.innerHTML = '<div class="empty-msg">등록된 지출이 없습니다.</div>';
-                return;
-            }
-            el.innerHTML = list.map(e => `
-                <div class="day-detail-item">
-                    <span class="name">${e.name}</span>
-                    <div class="right">
-                        <span class="amount">${fmt(e.amount)}</span>
-                        <button class="del-btn" onclick="delExpense(${e.id},'${dateStr}')">✕</button>
-                    </div>
-                </div>`).join('');
-        }
+		function renderDayDetail(dateStr) {
+			const list = getExpensesForDate(dateStr);
+			const el = document.getElementById('dayDetail');
+
+			// 해당 날짜의 총액 (지출이 없으면 0)
+			const total = list.reduce((s, e) => s + e.amount, 0);
+			document.getElementById('daySum').innerHTML = `<span>총액</span><strong>${fmt(total)}</strong>`;
+
+			if (!list.length) {
+				el.innerHTML = '<div class="empty-msg">등록된 지출이 없습니다.</div>';
+				return;
+			}
+			el.innerHTML = list.map(e => `
+				<div class="day-detail-item">
+					<span class="name">${e.name}</span>
+					<div class="right">
+						<span class="amount">${fmt(e.amount)}</span>
+						<button class="del-btn" onclick="delExpense(${e.id},'${dateStr}')">✕</button>
+					</div>
+				</div>`).join('');
+		}
 
         function addExpense() {
             if (!selectedDate) return;
